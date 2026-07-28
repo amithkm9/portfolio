@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Portrait from "@/components/visuals/Portrait";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { Section, SectionLabel } from "@/components/ui/Section";
 import { useReducedMotion } from "@/lib/hooks";
@@ -49,39 +50,45 @@ export default function About() {
       <div className="relative">
         <SectionLabel index="01" title="About" />
 
-        <div className="mt-12 grid gap-14 sm:mt-16 lg:grid-cols-12 lg:gap-10">
-          <RevealText
-            as="h2"
-            lines={[
-              "I’m interested in the point",
-              "where AI stops generating",
-              "answers and starts",
-              "taking actions.",
-            ]}
-            // Word 12 onward — "taking actions." — carries the gradient.
-            accentFrom={12}
-            amount={0.35}
-            className="display text-[length:var(--text-headline)] text-white lg:col-span-7"
-          />
+        <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-4">
+            <Portrait />
+          </Reveal>
 
-          <div className="space-y-10 lg:col-span-4 lg:col-start-9">
-            <Reveal delay={0.1}>
-              <p className="text-base leading-relaxed text-muted">
-                I work across autonomous AI agents, LLM infrastructure, computer vision, multimodal systems and
-                the backend engineering that holds them together — the retrieval layer, the tool surface, the
-                caching, the APIs. Most of what I build is the unglamorous half: the part that decides whether a
-                model demo becomes a product.
-              </p>
-            </Reveal>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <RevealText
+              as="h2"
+              lines={[
+                "I’m interested in the point",
+                "where AI stops generating",
+                "answers and starts",
+                "taking actions.",
+              ]}
+              // Word 12 onward — "taking actions." — carries the gradient.
+              accentFrom={12}
+              amount={0.35}
+              className="display text-[length:var(--text-headline)] text-white"
+            />
 
-            <Reveal delay={0.18}>
-              <div className="border-l border-line pl-5">
-                <p className="label mb-3 text-dim">Education</p>
-                <p className="text-sm font-medium text-text">{education.degree}</p>
-                <p className="mt-1 text-sm text-muted">{education.school}</p>
-                <p className="label mt-3 text-dim">{education.years}</p>
-              </div>
-            </Reveal>
+            <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-12">
+              <Reveal delay={0.1}>
+                <p className="text-base leading-relaxed text-muted">
+                  I work across autonomous AI agents, LLM infrastructure, computer vision, multimodal systems
+                  and the backend engineering that holds them together — the retrieval layer, the tool
+                  surface, the caching, the APIs. Most of what I build is the unglamorous half: the part that
+                  decides whether a model demo becomes a product.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.18}>
+                <div className="border-l border-line pl-5">
+                  <p className="label mb-3 text-dim">Education</p>
+                  <p className="text-sm font-medium text-text">{education.degree}</p>
+                  <p className="mt-1 text-sm text-muted">{education.school}</p>
+                  <p className="label mt-3 text-dim">{education.years}</p>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </div>
