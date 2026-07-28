@@ -52,7 +52,7 @@ export default function Contact() {
           lines={["LET’S BUILD", "SOMETHING", "INTELLIGENT."]}
           accentFrom={3}
           amount={0.3}
-          className="display text-[length:var(--text-display)] text-white"
+          className="display text-[length:var(--text-display)] text-text"
         />
 
         <Reveal delay={0.15}>

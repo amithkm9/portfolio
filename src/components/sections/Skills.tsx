@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionLabel } from "@/components/ui/Section";
 import { useReducedMotion } from "@/lib/hooks";
-import { accentHex, stackGroups, type StackAccent } from "@/lib/site";
+import { accentRgb, accentVar, stackGroups, type StackAccent } from "@/lib/site";
 
 /**
  * The stack as a graph, not a scorecard.
@@ -133,13 +133,13 @@ export default function Skills() {
         <div className="grid grid-cols-4">
           {stackGroups.map((g) => (
             <div key={g.name} className="text-center">
-              <span
-                className="label"
-                style={{ color: accentHex[g.accent] }}
-              >
+              <span className="label" style={{ color: accentVar[g.accent] }}>
                 {g.name}
               </span>
-              <span className="mt-3 block h-px w-full" style={{ background: `${accentHex[g.accent]}26` }} />
+              <span
+                className="mt-3 block h-px w-full"
+                style={{ background: `rgba(${accentRgb[g.accent]}, 0.22)` }}
+              />
             </div>
           ))}
         </div>
@@ -166,10 +166,14 @@ export default function Skills() {
                   // Non-scaling stroke keeps hairlines hairline under the
                   // non-uniform viewBox scaling.
                   vectorEffect="non-scaling-stroke"
-                  stroke={lit ? accentHex[na.accent] : "#ffffff"}
+                  stroke={lit ? accentVar[na.accent] : "var(--link-idle)"}
                   strokeWidth={lit ? 1.1 : 0.6}
-                  opacity={lit ? 0.62 : active === null ? 0.07 : 0.025}
-                  style={{ transition: "opacity 350ms ease, stroke 350ms ease" }}
+                  // Opacity lives in `style`, not the SVG attribute, because
+                  // the resting value is a themed variable.
+                  style={{
+                    opacity: lit ? 0.62 : active === null ? "var(--link-idle-opacity)" : 0.025,
+                    transition: "opacity 350ms ease, stroke 350ms ease",
+                  }}
                 />
               );
             })}
@@ -193,18 +197,24 @@ export default function Skills() {
               <span
                 className="block h-2.5 w-2.5 rotate-45 transition-all duration-300"
                 style={{
-                  background: isLit(n.name) ? accentHex[n.accent] : isDimmed(n.name) ? "#2b2b33" : "#4a4a55",
-                  boxShadow: isLit(n.name) ? `0 0 18px ${accentHex[n.accent]}` : "none",
+                  background: isLit(n.name)
+                    ? accentVar[n.accent]
+                    : isDimmed(n.name)
+                      ? "var(--node-off)"
+                      : "var(--node-idle)",
+                  boxShadow: isLit(n.name)
+                    ? `0 0 18px rgba(${accentRgb[n.accent]}, var(--node-glow-a))`
+                    : "none",
                 }}
               />
               <span
                 className="label mt-2.5 whitespace-nowrap transition-colors duration-300"
                 style={{
                   color: isLit(n.name)
-                    ? "#ffffff"
+                    ? "var(--net-label-hot)"
                     : isDimmed(n.name)
-                      ? "rgba(255,255,255,0.22)"
-                      : "rgba(255,255,255,0.55)",
+                      ? "var(--net-label-faint)"
+                      : "var(--net-label)",
                 }}
               >
                 {n.name}
@@ -220,10 +230,10 @@ export default function Skills() {
           <Reveal key={g.name} amount={0.2}>
             <div>
               <div className="mb-4 flex items-center gap-3">
-                <span className="label" style={{ color: accentHex[g.accent] }}>
+                <span className="label" style={{ color: accentVar[g.accent] }}>
                   {g.name}
                 </span>
-                <span className="h-px flex-1" style={{ background: `${accentHex[g.accent]}26` }} />
+                <span className="h-px flex-1" style={{ background: `rgba(${accentRgb[g.accent]}, 0.22)` }} />
               </div>
               <ul className="flex flex-wrap gap-2">
                 {g.items.map((item) => (
@@ -233,9 +243,9 @@ export default function Skills() {
                       onClick={() => setActive((c) => (c === item ? null : item))}
                       className="border px-3 py-1.5 font-mono text-xs transition-colors duration-300"
                       style={{
-                        borderColor: isLit(item) ? `${accentHex[g.accent]}80` : "rgba(255,255,255,0.07)",
-                        color: isLit(item) ? "#ffffff" : "rgba(255,255,255,0.55)",
-                        background: isLit(item) ? `${accentHex[g.accent]}14` : "transparent",
+                        borderColor: isLit(item) ? `rgba(${accentRgb[g.accent]}, 0.55)` : "var(--line)",
+                        color: isLit(item) ? "var(--net-label-hot)" : "var(--net-label)",
+                        background: isLit(item) ? `rgba(${accentRgb[g.accent]}, 0.1)` : "transparent",
                       }}
                     >
                       {item}

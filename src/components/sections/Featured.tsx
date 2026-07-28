@@ -19,7 +19,7 @@ export default function Featured() {
       <div
         aria-hidden
         className="pointer-events-none absolute top-1/4 left-1/2 h-[520px] w-[820px] max-w-[130vw] -translate-x-1/2 opacity-60"
-        style={{ background: "radial-gradient(ellipse, rgba(155,109,255,0.13), transparent 68%)" }}
+        style={{ background: "radial-gradient(ellipse, var(--bloom-violet), transparent 68%)" }}
       />
 
       <div className="relative">
@@ -43,7 +43,7 @@ export default function Featured() {
           lines={[featured.name]}
           accentFrom={0}
           amount={0.4}
-          className="display mt-6 text-[length:var(--text-mega)] text-white"
+          className="display mt-6 text-[length:var(--text-mega)] text-text"
         />
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -61,7 +61,7 @@ export default function Featured() {
         <div className="mt-20 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3">
           {featured.metrics.map((m, i) => (
             <Reveal key={m.label} delay={i * 0.05} amount={0.4} className="bg-ink">
-              <GlowCard bordered={false} accent="155,109,255" className="h-full bg-ink p-6 sm:p-8">
+              <GlowCard bordered={false} accent="var(--rgb-violet)" className="h-full bg-ink p-6 sm:p-8">
                 <Counter
                   value={m.value}
                   prefix={m.prefix}
@@ -190,7 +190,7 @@ function Connector({ active }: { active: boolean }) {
     >
       <motion.div
         className="h-full w-full origin-top-left"
-        style={{ background: "linear-gradient(135deg, #35e0f0, #9b6dff)" }}
+        style={{ background: "linear-gradient(135deg, var(--accent-cyan), var(--accent-violet))" }}
         initial={false}
         animate={{ scale: active ? 1 : 0, opacity: active ? 1 : 0 }}
         transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
@@ -219,10 +219,10 @@ function Stage({
       className={`relative flex-1 border px-4 py-4 text-center transition-colors duration-500 lg:px-3 lg:py-5 ${
         active ? "border-violet/50 bg-violet/[0.07]" : "border-line bg-ink"
       }`}
-      style={leading ? { boxShadow: "0 0 26px rgba(155,109,255,0.22)" } : undefined}
+      style={leading ? { boxShadow: "0 0 26px var(--glow-violet)" } : undefined}
     >
       <p
-        className={`label transition-colors duration-500 ${active ? "text-white" : "text-muted"}`}
+        className={`label transition-colors duration-500 ${active ? "text-text" : "text-muted"}`}
       >
         {stage.name}
       </p>

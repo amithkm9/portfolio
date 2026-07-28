@@ -9,8 +9,8 @@ const base =
   "group relative inline-flex items-center gap-2.5 whitespace-nowrap px-5 py-3 text-sm font-medium transition-colors duration-300 sm:px-6";
 
 const variants: Record<Variant, string> = {
-  solid: "bg-white text-ink hover:bg-white/88",
-  outline: "border border-line text-text hover:border-line-strong hover:bg-white/[0.04]",
+  solid: "bg-text text-ink hover:bg-text/88",
+  outline: "border border-line text-text hover:border-line-strong hover:bg-text/[0.045]",
   ghost: "text-muted hover:text-text",
 };
 
@@ -52,7 +52,7 @@ export function ActionLink({
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-400 group-hover:opacity-100"
           style={{
             background:
-              "linear-gradient(90deg, rgba(53,224,240,0.13), rgba(155,109,255,0.09) 45%, transparent 80%)",
+              "linear-gradient(90deg, rgba(var(--rgb-cyan),0.13), rgba(var(--rgb-violet),0.09) 45%, transparent 80%)",
           }}
         />
       )}

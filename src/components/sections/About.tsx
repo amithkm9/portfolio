@@ -36,7 +36,7 @@ export default function About() {
           return (
             <motion.span
               key={word}
-              className="label absolute whitespace-nowrap text-white/[0.13]"
+              className="label absolute whitespace-nowrap text-text/[0.13]"
               style={{ top: d.top, left: d.left }}
               animate={reduced ? undefined : { y: [0, d.dy, 0], opacity: [0.5, 1, 0.5] }}
               transition={{ duration: d.dur, delay: d.delay, repeat: Infinity, ease: "easeInOut" }}
@@ -67,7 +67,7 @@ export default function About() {
               // Word 12 onward — "taking actions." — carries the gradient.
               accentFrom={12}
               amount={0.35}
-              className="display text-[length:var(--text-headline)] text-white"
+              className="display text-[length:var(--text-headline)] text-text"
             />
 
             <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-12">

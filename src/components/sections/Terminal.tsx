@@ -86,9 +86,9 @@ export default function Terminal() {
         >
           {/* Chrome */}
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2c2c33]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2c2c33]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2c2c33]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--terminal-dot)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--terminal-dot)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--terminal-dot)]" />
             <span className="label ml-2 truncate text-dim">amith@portfolio — zsh</span>
           </div>
 

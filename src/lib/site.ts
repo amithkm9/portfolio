@@ -203,8 +203,19 @@ export const leadership = {
 
 /* ── Accent lookup ────────────────────────────────────────────────────── */
 
-export const accentHex = {
-  blue: "#4c7dff",
-  violet: "#9b6dff",
-  cyan: "#35e0f0",
+/**
+ * Accents resolve through CSS variables rather than literals so they follow
+ * the active theme. `accentRgb` yields a bare triplet for anything that needs
+ * to compose its own alpha, e.g. `rgba(${accentRgb.violet}, 0.2)`.
+ */
+export const accentVar = {
+  blue: "var(--accent-blue)",
+  violet: "var(--accent-violet)",
+  cyan: "var(--accent-cyan)",
+} as const;
+
+export const accentRgb = {
+  blue: "var(--rgb-blue)",
+  violet: "var(--rgb-violet)",
+  cyan: "var(--rgb-cyan)",
 } as const;

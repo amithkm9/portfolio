@@ -49,7 +49,10 @@ export default function Hero() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[45vh]"
-        style={{ background: "linear-gradient(to top, #050506 12%, rgba(5,5,6,0.55) 45%, transparent)" }}
+        style={{
+          background:
+            "linear-gradient(to top, var(--surface-0) 12%, color-mix(in srgb, var(--surface-0) 55%, transparent) 45%, transparent)",
+        }}
       />
 
       <motion.div
@@ -75,7 +78,7 @@ export default function Hero() {
           lines={["I BUILD INTELLIGENT", "SYSTEMS THAT", "THINK & ACT."]}
           accentFrom={5}
           delay={0.15}
-          className="display max-w-[16ch] text-[length:var(--text-display)] text-white"
+          className="display max-w-[16ch] text-[length:var(--text-display)] text-text"
         />
 
         <motion.p

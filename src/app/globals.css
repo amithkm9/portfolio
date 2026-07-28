@@ -1,34 +1,167 @@
 @import "tailwindcss";
 
-@theme {
-  /* Surfaces — black through graphite */
-  --color-ink: #050506;
-  --color-graphite: #0a0a0c;
-  --color-surface: #101014;
-  --color-elevated: #16161b;
+/*
+ * Theming works by indirection: every colour token points at a runtime CSS
+ * variable, and the two blocks under @theme swap those variables. Nothing in
+ * a component needs to know which theme is active — including the canvases,
+ * which read these same variables through getComputedStyle.
+ *
+ * The two themes are not inversions of each other. Dark builds contrast with
+ * *glow*; light has no glow to give, so it builds contrast with *ink* —
+ * darker accents, firmer hairlines, and decorative blooms turned right down.
+ */
 
-  /* Hairlines */
-  --color-line: rgba(255, 255, 255, 0.07);
-  --color-line-strong: rgba(255, 255, 255, 0.16);
+/* `light:` targets the light theme explicitly. Dark is the default, so this
+   variant is only ever used for the handful of overrides light needs. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-  /* Type */
-  --color-text: #ececee;
-  --color-muted: #8b8b95;
-  --color-dim: #55555f;
+@theme inline {
+  --color-ink: var(--surface-0);
+  --color-graphite: var(--surface-1);
+  --color-surface: var(--surface-2);
+  --color-elevated: var(--surface-3);
 
-  /* Accents */
-  --color-blue: #4c7dff;
-  --color-violet: #9b6dff;
-  --color-cyan: #35e0f0;
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-text: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-dim: var(--fg-dim);
+
+  --color-blue: var(--accent-blue);
+  --color-violet: var(--accent-violet);
+  --color-cyan: var(--accent-cyan);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+}
 
+@theme {
   /* Fluid display scale — sized so nothing overflows at 320px */
   --text-mega: clamp(3rem, 13vw, 11rem);
   --text-display: clamp(2.1rem, 7.4vw, 6.25rem);
   --text-headline: clamp(1.6rem, 4.4vw, 3.5rem);
   --text-statement: clamp(1.4rem, 3.5vw, 3rem);
+}
+
+/* ── Dark: the default, and the signature look ─────────────────────────── */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-0: #050506;
+  --surface-1: #0a0a0c;
+  --surface-2: #101014;
+  --surface-3: #16161b;
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --fg: #ececee;
+  --fg-muted: #8b8b95;
+  --fg-dim: #55555f;
+
+  --accent-blue: #4c7dff;
+  --accent-violet: #9b6dff;
+  --accent-cyan: #35e0f0;
+
+  /* Accents as raw triplets, for anything that needs to compose its own alpha */
+  --rgb-blue: 76, 125, 255;
+  --rgb-violet: 155, 109, 255;
+  --rgb-cyan: 53, 224, 240;
+
+  /* Decorative intensities — the levers that separate the two themes */
+  --glow-violet: rgba(155, 109, 255, 0.55);
+  --glow-cyan: rgba(53, 224, 240, 0.8);
+  --bloom-violet: rgba(155, 109, 255, 0.13);
+  --bloom-blue: rgba(76, 125, 255, 0.11);
+  --wash-violet: rgba(155, 109, 255, 0.09);
+  --spotlight-blue: rgba(76, 125, 255, 0.1);
+  --spotlight-violet: rgba(155, 109, 255, 0.055);
+
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --scrollbar-thumb: #23232a;
+  --scrollbar-thumb-hover: #34343e;
+
+  /* Network + constellation, read by canvas and SVG alike */
+  --net-edge: rgba(255, 255, 255, 0.17);
+  --net-edge-soft: rgba(255, 255, 255, 0.09);
+  --net-label: rgba(255, 255, 255, 0.62);
+  --net-label-dim: rgba(255, 255, 255, 0.36);
+  --net-label-hot: rgba(255, 255, 255, 0.98);
+  --net-label-faint: rgba(255, 255, 255, 0.22);
+  --node-glow-a: 0.75;
+  --node-idle: #4a4a55;
+  --node-off: #2b2b33;
+  --link-idle: #ffffff;
+  --link-idle-opacity: 0.07;
+
+  --grain-blend: soft-light;
+  --grain-opacity: 0.16;
+
+  --terminal-dot: #2c2c33;
+}
+
+/* ── Light: bone, not white; ink, not glow ─────────────────────────────── */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Warm off-white. Pure #fff makes the hairlines look like dirt. */
+  --surface-0: #fbfaf8;
+  --surface-1: #f4f3f0;
+  --surface-2: #eeece8;
+  --surface-3: #e6e4df;
+
+  --line: rgba(18, 18, 24, 0.11);
+  --line-strong: rgba(18, 18, 24, 0.24);
+
+  --fg: #14141a;
+  --fg-muted: #5a5a64;
+  --fg-dim: #8b8b95;
+
+  /* Darkened so they read as ink on bone. Cyan in particular is invisible at
+     its dark-theme value — it has to become a deep teal to carry text. */
+  --accent-blue: #2b55d8;
+  --accent-violet: #6d38d9;
+  --accent-cyan: #0a7f92;
+
+  --rgb-blue: 43, 85, 216;
+  --rgb-violet: 109, 56, 217;
+  --rgb-cyan: 10, 127, 146;
+
+  /* Every decorative intensity drops hard — bloom on white reads as smudge */
+  --glow-violet: rgba(109, 56, 217, 0.22);
+  --glow-cyan: rgba(10, 127, 146, 0.3);
+  --bloom-violet: rgba(109, 56, 217, 0.07);
+  --bloom-blue: rgba(43, 85, 216, 0.06);
+  --wash-violet: rgba(109, 56, 217, 0.06);
+  --spotlight-blue: rgba(43, 85, 216, 0.06);
+  --spotlight-violet: rgba(109, 56, 217, 0.035);
+
+  --grid-line: rgba(18, 18, 24, 0.05);
+  --scrollbar-thumb: #d3d1cb;
+  --scrollbar-thumb-hover: #bcb9b1;
+
+  --net-edge: rgba(18, 18, 24, 0.22);
+  --net-edge-soft: rgba(18, 18, 24, 0.11);
+  --net-label: rgba(18, 18, 24, 0.66);
+  --net-label-dim: rgba(18, 18, 24, 0.4);
+  --net-label-hot: rgba(10, 10, 14, 1);
+  --net-label-faint: rgba(18, 18, 24, 0.24);
+  /* A "glow" on bone is just a bruise — barely any */
+  --node-glow-a: 0.26;
+  --node-idle: #a8a6a0;
+  --node-off: #d8d6d0;
+  --link-idle: #14141a;
+  --link-idle-opacity: 0.1;
+
+  /* Multiply, or the grain lightens the page instead of texturing it */
+  --grain-blend: multiply;
+  --grain-opacity: 0.055;
+
+  --terminal-dot: #d6d3cd;
 }
 
 @layer base {
@@ -39,19 +172,23 @@
   }
 
   html {
-    background-color: var(--color-ink);
-    color-scheme: dark;
+    background-color: var(--surface-0);
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-text);
+    background-color: var(--surface-0);
+    color: var(--fg);
     font-family: var(--font-sans);
     overflow-x: clip;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
+    /* Only the page chrome cross-fades. Transitioning every element would
+       make the toggle feel like a slow wipe. */
+    transition:
+      background-color 420ms ease,
+      color 420ms ease;
   }
 
   /* Lenis owns the scroll while it is active */
@@ -70,26 +207,26 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-violet) 45%, transparent);
-    color: #fff;
+    background: color-mix(in oklab, var(--accent-violet) 45%, transparent);
+    color: var(--fg);
   }
 
   ::-webkit-scrollbar {
     width: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-ink);
+    background: var(--surface-0);
   }
   ::-webkit-scrollbar-thumb {
-    background: #23232a;
+    background: var(--scrollbar-thumb);
     border-radius: 99px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #34343e;
+    background: var(--scrollbar-thumb-hover);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--accent-cyan);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -119,8 +256,8 @@
   /* Hairline grid — engineering paper, not decoration */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 72px 72px;
   }
 
@@ -132,10 +269,10 @@
   .text-gradient {
     background-image: linear-gradient(
       100deg,
-      #fff 6%,
-      var(--color-cyan) 38%,
-      var(--color-violet) 72%,
-      #fff 96%
+      var(--fg) 6%,
+      var(--accent-cyan) 38%,
+      var(--accent-violet) 72%,
+      var(--fg) 96%
     );
     background-size: 220% 100%;
     -webkit-background-clip: text;
@@ -179,6 +316,11 @@
 
   .pulse-dot {
     animation: pulse-dot 2.4s ease-out infinite;
+  }
+
+  .grain {
+    mix-blend-mode: var(--grain-blend);
+    opacity: var(--grain-opacity);
   }
 
   .hide-cursor,

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { fitCanvas, useReducedMotion } from "@/lib/hooks";
 import { subscribePointer } from "@/lib/pointer";
+import { readRgbVar, readThemeVars, subscribeTheme } from "@/lib/theme";
 
 /**
  * The agent topology behind the hero: USER → AGENT → REASONING → TOOLS → ACTION,
@@ -13,11 +14,42 @@ import { subscribePointer } from "@/lib/pointer";
  * than they need shaders, and this holds 60fps on a phone.
  */
 
-type Accent = readonly [number, number, number];
+/** Accent name, not a literal — the triplet comes from the active theme. */
+type Accent = "cyan" | "violet" | "blue";
 
-const CYAN: Accent = [53, 224, 240];
-const VIOLET: Accent = [155, 109, 255];
-const BLUE: Accent = [76, 125, 255];
+const CYAN: Accent = "cyan";
+const VIOLET: Accent = "violet";
+const BLUE: Accent = "blue";
+
+/**
+ * The canvas equivalent of a stylesheet lookup. Every colour here is read
+ * from the same custom properties `globals.css` defines, so the network
+ * re-themes without carrying a second palette in JavaScript.
+ */
+type Palette = {
+  cyan: [number, number, number];
+  violet: [number, number, number];
+  blue: [number, number, number];
+  edge: string;
+  edgeSoft: string;
+  label: string;
+  labelDim: string;
+  labelHot: string;
+};
+
+function readPalette(): Palette {
+  const v = readThemeVars(["--net-edge", "--net-edge-soft", "--net-label", "--net-label-dim", "--net-label-hot"]);
+  return {
+    cyan: readRgbVar("--rgb-cyan"),
+    violet: readRgbVar("--rgb-violet"),
+    blue: readRgbVar("--rgb-blue"),
+    edge: v["--net-edge"],
+    edgeSoft: v["--net-edge-soft"],
+    label: v["--net-label"],
+    labelDim: v["--net-label-dim"],
+    labelHot: v["--net-label-hot"],
+  };
+}
 
 type NodeDef = {
   id: string;
@@ -64,7 +96,7 @@ const EDGES: EdgeDef[] = [
 
 type Particle = { edge: number; t: number; speed: number; size: number; back: boolean };
 
-const rgba = (c: Accent, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const rgba = (c: [number, number, number], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 export default function AgentNetwork({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -88,6 +120,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
     const eased = { x: 0, y: 0 };
     const pointer = { x: -9999, y: -9999, active: false };
 
+    let pal = readPalette();
     let monoFamily = "ui-monospace, monospace";
     const readFont = () => {
       const v = getComputedStyle(document.documentElement).getPropertyValue("--font-geist-mono").trim();
@@ -201,7 +234,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
         const a = positions.get(e.from)!;
         const b = positions.get(e.to)!;
         const lit = hot === e.from || hot === e.to;
-        const accent = a.n.spine && b.n.spine ? BLUE : b.n.accent;
+        const accent = pal[a.n.spine && b.n.spine ? BLUE : b.n.accent];
 
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -216,11 +249,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
         ctx.lineWidth = 5;
         ctx.stroke();
 
-        ctx.strokeStyle = lit
-          ? rgba(accent, 0.72)
-          : e.spine
-            ? "rgba(255,255,255,0.17)"
-            : "rgba(255,255,255,0.09)";
+        ctx.strokeStyle = lit ? rgba(accent, 0.72) : e.spine ? pal.edge : pal.edgeSoft;
         ctx.lineWidth = e.spine ? 1.1 : 0.85;
         ctx.stroke();
       });
@@ -235,7 +264,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
         const pos = pointAt(e, t);
         const a = positions.get(e.from)!;
         const b = positions.get(e.to)!;
-        const accent = a.n.spine && b.n.spine ? CYAN : b.n.accent;
+        const accent = pal[a.n.spine && b.n.spine ? CYAN : b.n.accent];
         const lit = hot === e.from || hot === e.to;
 
         // Fade in and out at the endpoints so particles emerge from the nodes.
@@ -263,9 +292,10 @@ export default function AgentNetwork({ className }: { className?: string }) {
         const breathe = 0.5 + 0.5 * Math.sin(clock * 1.3 + p.x * 0.01);
         const halo = (n.spine ? 15 : 10) + breathe * 5 + (lit ? 12 : 0);
 
+        const accent = pal[n.accent];
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, halo);
-        g.addColorStop(0, rgba(n.accent, lit ? 0.5 : 0.26));
-        g.addColorStop(1, rgba(n.accent, 0));
+        g.addColorStop(0, rgba(accent, lit ? 0.5 : 0.26));
+        g.addColorStop(1, rgba(accent, 0));
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(p.x, p.y, halo, 0, Math.PI * 2);
@@ -282,13 +312,13 @@ export default function AgentNetwork({ className }: { className?: string }) {
         } else {
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         }
-        ctx.fillStyle = lit ? "#ffffff" : rgba(n.accent, 0.92);
+        ctx.fillStyle = lit ? pal.labelHot : rgba(accent, 0.92);
         ctx.fill();
 
         if (lit) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, r + 7, 0, Math.PI * 2);
-          ctx.strokeStyle = rgba(n.accent, 0.55);
+          ctx.strokeStyle = rgba(accent, 0.55);
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -297,11 +327,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
         ctx.textAlign = "center";
         ctx.textBaseline = n.anchor === "above" ? "bottom" : "top";
         ctx.letterSpacing = "1.4px";
-        ctx.fillStyle = lit
-          ? "rgba(255,255,255,0.98)"
-          : n.spine
-            ? "rgba(255,255,255,0.62)"
-            : "rgba(255,255,255,0.36)";
+        ctx.fillStyle = lit ? pal.labelHot : n.spine ? pal.label : pal.labelDim;
         ctx.fillText(n.label, p.x, p.y + (n.anchor === "above" ? -halo - 2 : halo + 2));
       }
 
@@ -322,7 +348,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
           const c = control(a.x, a.y, b.x, b.y, e.bow);
           ctx.quadraticCurveTo(c.x, c.y, b.x, b.y);
         }
-        ctx.strokeStyle = e.spine ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.1)";
+        ctx.strokeStyle = e.spine ? pal.edge : pal.edgeSoft;
         ctx.lineWidth = e.spine ? 1.1 : 0.85;
         ctx.stroke();
       });
@@ -337,13 +363,13 @@ export default function AgentNetwork({ className }: { className?: string }) {
           ctx.lineTo(p.x - r, p.y);
           ctx.closePath();
         } else ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = rgba(n.accent, 0.9);
+        ctx.fillStyle = rgba(pal[n.accent], 0.9);
         ctx.fill();
         ctx.font = `500 ${n.spine ? 10.5 : 9.5}px ${monoFamily}`;
         ctx.textAlign = "center";
         ctx.textBaseline = n.anchor === "above" ? "bottom" : "top";
         ctx.letterSpacing = "1.4px";
-        ctx.fillStyle = n.spine ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.36)";
+        ctx.fillStyle = n.spine ? pal.label : pal.labelDim;
         ctx.fillText(n.label, p.x, p.y + (n.anchor === "above" ? -16 : 16));
       }
     };
@@ -359,8 +385,20 @@ export default function AgentNetwork({ className }: { className?: string }) {
       drawStatic();
       // Fonts land after first paint; redraw once so labels aren't fallback type.
       void document.fonts.ready.then(drawStatic);
-      return () => ro.disconnect();
+      const unthemeStatic = subscribeTheme(() => {
+        pal = readPalette();
+        drawStatic();
+      });
+      return () => {
+        ro.disconnect();
+        unthemeStatic();
+      };
     }
+
+    // The animated path redraws every frame, so it only needs the new palette.
+    const untheme = subscribeTheme(() => {
+      pal = readPalette();
+    });
 
     const unsubscribe = subscribePointer((s) => {
       const rect = canvas.getBoundingClientRect();
@@ -400,6 +438,7 @@ export default function AgentNetwork({ className }: { className?: string }) {
       ro.disconnect();
       io.disconnect();
       unsubscribe();
+      untheme();
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [reduced]);

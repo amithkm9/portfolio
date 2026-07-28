@@ -36,7 +36,7 @@ export default function Achievements() {
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              style={{ background: "linear-gradient(90deg, rgba(155,109,255,0.09), transparent 62%)" }}
+              style={{ background: "linear-gradient(90deg, var(--wash-violet), transparent 62%)" }}
             />
 
             <motion.div
@@ -54,7 +54,7 @@ export default function Achievements() {
                 {a.org}
               </span>
 
-              <span className="display text-[clamp(1.75rem,4.6vw,3.4rem)] text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 lg:col-span-6 lg:text-right">
+              <span className="display text-[clamp(1.75rem,4.6vw,3.4rem)] text-text transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 lg:col-span-6 lg:text-right">
                 {a.award}
               </span>
             </motion.div>

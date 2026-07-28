@@ -6,6 +6,7 @@ import Grain from "@/components/ui/Grain";
 import PointerFX from "@/components/ui/PointerFX";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import { site } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
@@ -40,13 +41,27 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050506",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050506" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html
+      lang="en"
+      // Matches what themeInitScript writes, so the server markup and the
+      // pre-paint script agree for the default case.
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+    >
+      <head>
+        {/* Must run before first paint, or a returning light-mode visitor
+            gets a frame of black. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="bg-ink text-text">
         <SmoothScroll />
         <ScrollProgress />

@@ -15,7 +15,7 @@ export default function Leadership() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 left-0 w-2/3 opacity-70"
-        style={{ background: "radial-gradient(ellipse at 10% 50%, rgba(76,125,255,0.11), transparent 62%)" }}
+        style={{ background: "radial-gradient(ellipse at 10% 50%, var(--bloom-blue), transparent 62%)" }}
       />
 
       <div className={`relative ${CONTAINER}`}>
@@ -23,7 +23,7 @@ export default function Leadership() {
           <div className="lg:col-span-5">
             <Counter
               value={leadership.count}
-              className="display block text-[length:var(--text-mega)] leading-[0.8] text-white"
+              className="display block text-[length:var(--text-mega)] leading-[0.8] text-text"
             />
             <p className="label mt-5 text-blue">Cadets Led</p>
           </div>
@@ -32,7 +32,7 @@ export default function Leadership() {
             <RevealText
               as="h2"
               lines={["NCC CAPTAIN", "— INDIAN AIR FORCE"]}
-              className="display text-[clamp(1.5rem,3.4vw,2.6rem)] text-white"
+              className="display text-[clamp(1.5rem,3.4vw,2.6rem)] text-text"
             />
 
             <Reveal delay={0.12}>

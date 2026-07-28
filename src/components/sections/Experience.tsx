@@ -30,8 +30,9 @@ export default function Experience() {
             className="h-full w-full origin-top"
             style={{
               scaleY: reduced ? 1 : railScale,
-              background: "linear-gradient(to bottom, #35e0f0, #9b6dff 45%, #4c7dff)",
-              boxShadow: "0 0 14px rgba(155,109,255,0.5)",
+              background:
+                "linear-gradient(to bottom, var(--accent-cyan), var(--accent-violet) 45%, var(--accent-blue))",
+              boxShadow: "0 0 14px var(--glow-violet)",
             }}
           />
         </div>
@@ -43,12 +44,12 @@ export default function Experience() {
               <span
                 aria-hidden
                 className="absolute top-[0.55em] -left-14 hidden h-2.5 w-2.5 -translate-x-[5px] rotate-45 bg-cyan lg:block"
-                style={{ boxShadow: "0 0 16px rgba(53,224,240,0.8)" }}
+                style={{ boxShadow: "0 0 16px var(--glow-cyan)" }}
               />
               <RevealText
                 as="h2"
                 lines={[experience.company]}
-                className="display text-[length:var(--text-headline)] text-white"
+                className="display text-[length:var(--text-headline)] text-text"
               />
             </div>
 
@@ -87,7 +88,7 @@ export default function Experience() {
                   aria-pressed={active === i}
                   className={`border px-3.5 py-2 font-mono text-xs tracking-wide transition-all duration-300 ${
                     active === i
-                      ? "border-violet/60 bg-violet/[0.12] text-white"
+                      ? "border-violet/60 bg-violet/[0.12] text-text"
                       : "border-line text-muted hover:border-line-strong hover:text-text"
                   }`}
                 >
@@ -138,7 +139,7 @@ function Metric({
 
   return (
     <Reveal delay={index * 0.06} amount={0.4} className="h-full bg-ink">
-      <GlowCard accent="53,224,240" bordered={false} className="h-full bg-ink p-6 sm:p-7">
+      <GlowCard accent="var(--rgb-cyan)" bordered={false} className="h-full bg-ink p-6 sm:p-7">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           {isDelta ? (
             <>

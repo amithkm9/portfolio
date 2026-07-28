@@ -12,7 +12,7 @@ import { useFinePointer } from "@/lib/hooks";
 export default function GlowCard({
   children,
   className,
-  accent = "155,109,255",
+  accent = "var(--rgb-violet)",
   bordered = true,
   as: Tag = "div",
 }: {

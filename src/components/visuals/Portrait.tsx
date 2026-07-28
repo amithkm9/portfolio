@@ -37,21 +37,27 @@ export default function Portrait() {
             priority={false}
             // Tailwind v4 emits `scale-*` as the standalone `scale` property,
             // not `transform` — transitioning `transform` here would snap.
-            className="scale-[1.02] object-cover object-[50%_38%] saturate-[0.78] contrast-[1.06] brightness-[0.88] transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] group-hover:saturate-100 group-hover:brightness-100"
+            className="scale-[1.02] object-cover object-[50%_38%] saturate-[0.78] contrast-[1.06] brightness-[0.88] transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] group-hover:saturate-100 group-hover:brightness-100 light:saturate-[0.95] light:brightness-100 light:contrast-100"
           />
 
           {/* Cools the blown-out background toward the page accents */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-45 mix-blend-soft-light transition-opacity duration-700 group-hover:opacity-20"
-            style={{ background: "linear-gradient(150deg, #4c7dff 0%, #9b6dff 55%, #35e0f0 100%)" }}
+            className="pointer-events-none absolute inset-0 opacity-45 mix-blend-soft-light transition-opacity duration-700 group-hover:opacity-20 light:opacity-15 light:group-hover:opacity-5"
+            style={{
+              background:
+                "linear-gradient(150deg, var(--accent-blue) 0%, var(--accent-violet) 55%, var(--accent-cyan) 100%)",
+            }}
           />
 
           {/* Sinks the bottom of the frame into the section background */}
           <span
             aria-hidden
             className="pointer-events-none absolute inset-0"
-            style={{ background: "linear-gradient(to top, #050506 2%, rgba(5,5,6,0.35) 26%, transparent 62%)" }}
+            style={{
+              background:
+                "linear-gradient(to top, var(--surface-0) 2%, color-mix(in srgb, var(--surface-0) 35%, transparent) 26%, transparent 62%)",
+            }}
           />
         </div>
 
@@ -61,7 +67,7 @@ export default function Portrait() {
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
-            background: "#050506",
+            background: "var(--surface-0)",
             WebkitMaskImage:
               "radial-gradient(ellipse 76% 72% at 50% 44%, transparent 42%, #000 92%)",
             maskImage: "radial-gradient(ellipse 76% 72% at 50% 44%, transparent 42%, #000 92%)",

@@ -75,7 +75,7 @@ export default function PointerFX() {
           height: 620,
           opacity: visible ? 1 : 0,
           background:
-            "radial-gradient(circle, rgba(76,125,255,0.10) 0%, rgba(155,109,255,0.055) 34%, transparent 66%)",
+            "radial-gradient(circle, var(--spotlight-blue) 0%, var(--spotlight-violet) 34%, transparent 66%)",
           transition: "opacity 400ms ease",
         }}
       />
@@ -88,7 +88,7 @@ export default function PointerFX() {
           width: hovering ? 46 : 26,
           height: hovering ? 46 : 26,
           opacity: visible ? (hovering ? 1 : 0.55) : 0,
-          borderColor: hovering ? "rgba(53,224,240,0.85)" : "rgba(255,255,255,0.4)",
+          borderColor: hovering ? "var(--accent-cyan)" : "var(--line-strong)",
           scale: pressed ? 0.82 : 1,
         }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
@@ -96,7 +96,7 @@ export default function PointerFX() {
 
       {/* Exact dot */}
       <motion.div
-        className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
+        className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-text"
         style={{ x, y }}
         animate={{
           width: hovering ? 4 : 6,
