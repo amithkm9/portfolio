@@ -9,10 +9,13 @@
  * The two themes are not inversions of each other. Dark builds contrast with
  * *glow*; light has no glow to give, so it builds contrast with *ink* —
  * darker accents, firmer hairlines, and decorative blooms turned right down.
+ *
+ * Light is the default, so it also owns the bare `:root` fallback for the case
+ * where the attribute is somehow missing.
  */
 
-/* `light:` targets the light theme explicitly. Dark is the default, so this
-   variant is only ever used for the handful of overrides light needs. */
+/* `light:` targets the light theme explicitly, for the handful of places
+   where an inline treatment has to change rather than just a colour token. */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
@@ -44,9 +47,8 @@
   --text-statement: clamp(1.4rem, 3.5vw, 3rem);
 }
 
-/* ── Dark: the default, and the signature look ─────────────────────────── */
+/* ── Dark: the signature look, one toggle away ─────────────────────────── */
 
-:root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
@@ -103,8 +105,9 @@
   --terminal-dot: #2c2c33;
 }
 
-/* ── Light: bone, not white; ink, not glow ─────────────────────────────── */
+/* ── Light: the default. Bone, not white; ink, not glow ────────────────── */
 
+:root,
 :root[data-theme="light"] {
   color-scheme: light;
 

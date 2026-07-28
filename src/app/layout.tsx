@@ -6,7 +6,7 @@ import Grain from "@/components/ui/Grain";
 import PointerFX from "@/components/ui/PointerFX";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import { site } from "@/lib/site";
-import { themeInitScript } from "@/lib/theme";
+import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
@@ -41,10 +41,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050506" },
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-  ],
+  // Single value, not a prefers-color-scheme pair: the theme is chosen by the
+  // stored preference, not the OS, so the init script rewrites this tag to
+  // match whichever theme it applied.
+  themeColor: "#fbfaf8",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -53,13 +53,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       // Matches what themeInitScript writes, so the server markup and the
       // pre-paint script agree for the default case.
-      data-theme="dark"
+      data-theme={DEFAULT_THEME}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>
-        {/* Must run before first paint, or a returning light-mode visitor
-            gets a frame of black. */}
+        {/* Must run before first paint, or a visitor who chose dark last time
+            gets a frame of light. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="bg-ink text-text">

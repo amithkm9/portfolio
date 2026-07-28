@@ -2,33 +2,43 @@ export type Theme = "dark" | "light";
 
 export const THEME_STORAGE_KEY = "amithkm-theme";
 
+export const DEFAULT_THEME: Theme = "light";
+
+/** Browser chrome tint per theme — kept in step with `--surface-0`. */
+const THEME_COLOR: Record<Theme, string> = { light: "#fbfaf8", dark: "#050506" };
+
 /**
  * Runs before first paint, inlined into <head>. Sets the attribute the CSS
- * keys off so a returning light-mode visitor never sees a dark flash.
+ * keys off, so a visitor who chose dark last time never sees a light flash.
  *
- * Dark is the default and system preference is deliberately ignored: this is
- * a designed dark experience, and the toggle sits in the nav. Only an explicit
- * choice is remembered.
+ * Light is the default and system preference is deliberately ignored — only
+ * an explicit choice is remembered, and the toggle sits in the nav.
  */
 export const themeInitScript = `
 (function(){
+  var d = ${JSON.stringify(DEFAULT_THEME)};
+  var t = d;
   try {
-    var t = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
-    document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
-  } catch (e) {
-    document.documentElement.dataset.theme = "dark";
-  }
+    var s = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
+    if (s === "light" || s === "dark") t = s;
+  } catch (e) {}
+  document.documentElement.dataset.theme = t;
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", t === "dark" ? ${JSON.stringify(THEME_COLOR.dark)} : ${JSON.stringify(THEME_COLOR.light)});
 })();
 `;
 
 const listeners = new Set<(theme: Theme) => void>();
 
 export function getTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 export function setTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+  // Mobile browser chrome is painted from this tag, not from the page, so it
+  // has to be updated by hand or the address bar keeps the old theme's colour.
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
