@@ -4,15 +4,20 @@
  */
 
 export const site = {
-  name: "Amith K M",
-  role: "AI Engineer",
-  location: "Bangalore, India",
+  name: "Amith Reddy",
+  shortName: "A. Reddy",
+  role: "M.S. student in AI",
+  school: "CentraleSupélec",
+  location: "Paris, France · Bangalore, India",
+  city: "Paris",
   email: "amithkm9@gmail.com",
   github: "https://github.com/amithkm9",
   linkedin: "https://www.linkedin.com/in/amithreddy10/",
-  resume: "/Amith_KM_CV.pdf",
+  medium: "https://medium.com/@amithkm9",
+  resume: "/Amith_Reddy_CV.pdf",
   tagline:
-    "AI Engineer building autonomous agents, multimodal AI systems, computer vision products, and production AI infrastructure.",
+    "Building AI systems inspired by cutting-edge research and engineered for real-world impact.",
+  availability: "Based in Paris. Open to internships, research collaborations, and AI/ML roles in France.",
 } as const;
 
 export const sections = [
@@ -20,42 +25,56 @@ export const sections = [
   { id: "about", label: "About", index: "01" },
   { id: "experience", label: "Experience", index: "02" },
   { id: "work", label: "Work", index: "03" },
-  { id: "recognition", label: "Recognition", index: "04" },
-  { id: "stack", label: "Stack", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+  { id: "projects", label: "Projects", index: "04" },
+  { id: "recognition", label: "Recognition", index: "05" },
+  { id: "stack", label: "Stack", index: "06" },
+  { id: "contact", label: "Contact", index: "07" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];
 
-/* ── Terminal ─────────────────────────────────────────────────────────── */
+/* ── Hero student dossier ─────────────────────────────────────────────── */
 
-export const terminalLines = [
-  { cmd: "whoami", out: "Amith K M" },
-  { cmd: "role", out: "AI Engineer" },
-  { cmd: "building", out: "Autonomous Agents + Intelligent Systems" },
-  { cmd: "stack", out: "Python · TypeScript · FastAPI · AWS · Docker" },
-] as const;
+export const dossier = {
+  stamp: "CentraleSupélec · Paris-Saclay",
+  rows: [
+    { key: "Name", value: "Amith Reddy" },
+    { key: "School", value: "CentraleSupélec" },
+    { key: "Programme", value: "M.S. Artificial Intelligence" },
+    { key: "Cohort", value: "2026 – 2028" },
+    { key: "Research", value: "Agents · LLMs · MAS" },
+    { key: "City", value: "Paris" },
+  ],
+} as const;
 
 /* ── About ────────────────────────────────────────────────────────────── */
 
 export const aboutKeywords = [
-  "AI Agents",
-  "LLMs",
-  "MCP",
+  "Foundation Models",
+  "Agentic AI",
+  "Multi-Agent Systems",
+  "Tool-Using Agents",
   "RAG",
-  "Computer Vision",
-  "Agent Memory",
-  "FastAPI",
-  "AWS",
-  "Docker",
-  "TypeScript",
+  "Vision-Language",
+  "PyTorch",
+  "LangGraph",
+  "MCP",
 ] as const;
 
-export const education = {
-  degree: "B.E. Computer Science & Engineering",
-  school: "Bangalore Institute of Technology",
-  years: "2022 – 2026",
-} as const;
+export const education = [
+  {
+    degree: "M.S. Artificial Intelligence",
+    school: "CentraleSupélec, France",
+    years: "2026 – 2028",
+    note: "Grande école · Paris-Saclay",
+  },
+  {
+    degree: "B.E. Computer Science & Engineering",
+    school: "Bangalore Institute of Technology",
+    years: "2022 – 2026",
+    note: "India",
+  },
+] as const;
 
 /* ── Experience ───────────────────────────────────────────────────────── */
 
@@ -149,19 +168,62 @@ export const featured = {
     "AWS",
     "Docker",
   ],
-  // No deployed demo yet — both buttons point at the repo. Swap `liveUrl` for
-  // the hosted URL when there is one.
-  liveUrl: "https://github.com/amithkm9/learnsign-next",
-  repoUrl: "https://github.com/amithkm9/learnsign-next",
+  liveUrl: "https://github.com/amithkm9/LearnSign-next",
+  repoUrl: "https://github.com/amithkm9/LearnSign-next",
 } as const;
+
+export const projects = [
+  {
+    name: "Agent Yoku",
+    description:
+      "Autonomous AI teammate that integrates Jira, GitHub, and Slack to provide contextual reasoning, persistent memory, and proactive engineering assistance across software development workflows.",
+    stack: ["Python", "LangChain", "MCP", "FastAPI", "Redis"],
+    badges: ["Agentic AI", "MCP"],
+    repoUrl: "https://github.com/amithkm9/agent_yoku",
+    loop: [
+      { name: "JIRA / GH / SLACK", note: "Context ingest" },
+      { name: "REASONING", note: "LangChain + MCP" },
+      { name: "MEMORY", note: "Persistent state" },
+      { name: "ASSIST", note: "Proactive output" },
+    ],
+  },
+  {
+    name: "VoiceOps",
+    description:
+      "Production-grade platform for enterprise voice agents, enabling secure, observable, and compliant deployment of conversational AI with real-time PII/PCI redaction, guardrails, and monitoring.",
+    stack: ["Python", "FastAPI", "Redis", "Docker", "AWS"],
+    badges: ["Voice AI", "Enterprise"],
+    repoUrl: "https://github.com/amithkm9/voice_Agent",
+    loop: [
+      { name: "AUDIO", note: "Live voice stream" },
+      { name: "REDACT", note: "PII / PCI filter" },
+      { name: "AGENT", note: "Conversational core" },
+      { name: "MONITOR", note: "Guardrails + logs" },
+    ],
+  },
+] as const;
+
+export const publications = [
+  {
+    short: "LearnSign: ISL Learning with LSTM + MediaPipe",
+    title:
+      "LearnSign: AI-Powered Indian Sign Language Learning Platform for children of ages 1 to 15 using LSTM and Mediapipe",
+    venue: "IEEE ICSFT",
+    kind: "Conference Paper",
+    year: "2026",
+    repoUrl: "https://github.com/amithkm9/ICSFT_Paperconference",
+  },
+] as const;
 
 /* ── Recognition ──────────────────────────────────────────────────────── */
 
 export const achievements = [
   { index: "01", org: "OpenAI Academy Hackathon", award: "1st Place" },
   { index: "02", org: "OpenAI Academy", award: "Selected Builder" },
-  { index: "03", org: "Google Developers Club Hackathon 2025", award: "Winner" },
-  { index: "04", org: "Bangalore Institute of Technology", award: "Department Top Honors" },
+  { index: "03", org: "Thales GenTech India Hackathon 2025", award: "Winner — Inclusive EdTech" },
+  { index: "04", org: "Google Developers Club Hackathon 2025", award: "Winner" },
+  { index: "05", org: "Bangalore Institute of Technology", award: "Department Top Honors" },
+  { index: "06", org: "IEEE ICSFT Conference 2026", award: "Published Paper" },
 ] as const;
 
 /* ── Stack ────────────────────────────────────────────────────────────── */
@@ -170,22 +232,22 @@ export const stackGroups = [
   {
     name: "AI / ML",
     accent: "violet",
-    items: ["TensorFlow", "OpenCV", "LangChain", "Hugging Face", "RAG", "Knowledge Graph RAG", "MediaPipe"],
+    items: ["PyTorch", "TensorFlow", "OpenCV", "Scikit Learn", "MediaPipe", "Hugging Face"],
+  },
+  {
+    name: "LLM & Agents",
+    accent: "violet",
+    items: ["LangChain", "LangGraph", "MCP", "RAG", "Knowledge Graph RAG"],
   },
   {
     name: "Engineering",
     accent: "cyan",
-    items: ["Python", "TypeScript", "JavaScript", "FastAPI", "Node.js"],
+    items: ["Python", "TypeScript", "FastAPI", "Node.js", "Playwright"],
   },
   {
     name: "Infrastructure",
     accent: "blue",
-    items: ["AWS", "Docker", "Kubernetes", "CI/CD", "GitHub Actions", "Linux"],
-  },
-  {
-    name: "Data",
-    accent: "cyan",
-    items: ["MongoDB", "Firebase", "NumPy", "Matplotlib"],
+    items: ["Docker", "Kubernetes", "AWS", "Redis", "PostgreSQL", "GitHub Actions"],
   },
 ] as const;
 
@@ -203,11 +265,6 @@ export const leadership = {
 
 /* ── Accent lookup ────────────────────────────────────────────────────── */
 
-/**
- * Accents resolve through CSS variables rather than literals so they follow
- * the active theme. `accentRgb` yields a bare triplet for anything that needs
- * to compose its own alpha, e.g. `rgba(${accentRgb.violet}, 0.2)`.
- */
 export const accentVar = {
   blue: "var(--accent-blue)",
   violet: "var(--accent-violet)",
