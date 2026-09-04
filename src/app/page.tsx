@@ -6,8 +6,8 @@ import Featured from "@/components/sections/Featured";
 import Footer from "@/components/sections/Footer";
 import Hero from "@/components/sections/Hero";
 import Leadership from "@/components/sections/Leadership";
+import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
-import Terminal from "@/components/sections/Terminal";
 
 /**
  * One page, one arc:
@@ -18,10 +18,10 @@ export default function Home() {
     <>
       <main>
         <Hero />
-        <Terminal />
         <About />
         <Experience />
         <Featured />
+        <Projects />
         <Achievements />
         <Skills />
         <Leadership />
