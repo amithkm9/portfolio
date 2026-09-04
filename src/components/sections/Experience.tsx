@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import GlowCard from "@/components/ui/GlowCard";
+import Frame from "@/components/ui/Frame";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { Section, SectionLabel } from "@/components/ui/Section";
 import { useReducedMotion } from "@/lib/hooks";
@@ -63,14 +64,20 @@ export default function Experience() {
             <p className="mt-8 max-w-[62ch] text-base leading-relaxed text-muted">{experience.summary}</p>
           </Reveal>
 
-          {/* Metrics */}
-          <div className="mt-14 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {experience.metrics.map((m, i) => (
-              <Metric key={m.label} metric={m} index={i} />
-            ))}
-            {/* Sixth cell. Without it the five metrics leave a hole in the last
-                row, and the container's hairline background shows through it. */}
-            <div className="hidden bg-ink sm:block" />
+          <div className="mt-14">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="label text-dim">Impact</span>
+              <span className="h-px flex-1 bg-line" />
+              <span className="label text-dim">Fig. 02</span>
+            </div>
+            <Frame className="border border-line">
+              <div className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+                {experience.metrics.map((m, i) => (
+                  <Metric key={m.label} metric={m} index={i} />
+                ))}
+                <div className="hidden bg-ink sm:block" />
+              </div>
+            </Frame>
           </div>
 
           {/* Areas */}

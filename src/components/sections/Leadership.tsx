@@ -1,6 +1,7 @@
 "use client";
 
 import Counter from "@/components/ui/Counter";
+import Frame from "@/components/ui/Frame";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { CONTAINER } from "@/components/ui/Section";
 import { leadership } from "@/lib/site";
@@ -21,11 +22,13 @@ export default function Leadership() {
       <div className={`relative ${CONTAINER}`}>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <Counter
-              value={leadership.count}
-              className="display block text-[length:var(--text-mega)] leading-[0.8] text-text"
-            />
-            <p className="label mt-5 text-blue">Cadets Led</p>
+            <Frame label="Unité" caption="NCC · IAF" className="inline-block border border-line px-6 py-8 sm:px-8">
+              <Counter
+                value={leadership.count}
+                className="display block text-[length:var(--text-mega)] leading-[0.8] text-text"
+              />
+              <p className="label mt-5 text-blue">Cadets Led</p>
+            </Frame>
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">

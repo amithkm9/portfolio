@@ -93,22 +93,17 @@ export default function Featured() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="flex flex-wrap gap-3">
-              <ActionLink
-                href={featured.liveUrl}
-                external
-                variant="solid"
-                icon={<ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
-              >
-                View Project
-              </ActionLink>
-              <ActionLink href={featured.repoUrl} external icon={<ArrowUpRight className="h-3.5 w-3.5" />}>
-                <span className="flex items-center gap-2">
-                  <GithubMark className="h-4 w-4" />
-                  GitHub
-                </span>
-              </ActionLink>
-            </div>
+            <ActionLink
+              href={featured.repoUrl}
+              external
+              variant="solid"
+              icon={<ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
+            >
+              <span className="flex items-center gap-2">
+                <GithubMark className="h-4 w-4" />
+                GitHub
+              </span>
+            </ActionLink>
           </Reveal>
         </div>
       </div>
@@ -165,9 +160,11 @@ function Pipeline() {
   return (
     <div ref={ref} className="mt-20">
       <div className="mb-8 flex items-center gap-3">
-        <span className="label text-dim">Inference Pipeline</span>
+        <span className="label text-dim">
+          <span className="text-blue/70">Fig.</span> 03 · inference graph
+        </span>
         <span className="h-px flex-1 bg-line" />
-        <span className="label text-dim">~100ms end to end</span>
+        <span className="label text-dim">~100ms e2e</span>
       </div>
 
       <div className="flex flex-col items-stretch lg:flex-row lg:items-center">
