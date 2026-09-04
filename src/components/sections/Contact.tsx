@@ -3,18 +3,17 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { GithubMark, LinkedinMark } from "@/components/ui/Brand";
+import { GithubMark, LinkedinMark, MediumMark } from "@/components/ui/Brand";
 import { ActionLink } from "@/components/ui/Button";
+import Frame from "@/components/ui/Frame";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { CONTAINER } from "@/components/ui/Section";
 import { useReducedMotion } from "@/lib/hooks";
 import { site } from "@/lib/site";
 
-// WebGL is worth ~500KB — never on the initial bundle, never on the server,
-// and never downloaded at all until the section is close to the viewport.
 const FlowField = dynamic(() => import("@/components/visuals/FlowField"), { ssr: false });
 
-const CLOSERS = ["AI Agents.", "LLMs.", "Computer Vision.", "Intelligent Products."];
+const CLOSERS = ["Agents.", "Multi-agent systems.", "LLM infrastructure.", "Research."];
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
@@ -44,19 +43,32 @@ export default function Contact() {
     >
       {showField && <FlowField />}
 
-      <div aria-hidden className="grid-bg radial-fade pointer-events-none absolute inset-0 opacity-50" />
+      <div aria-hidden className="radial-fade pointer-events-none absolute inset-0 opacity-40" />
 
       <div className={`relative z-10 ${CONTAINER}`}>
+        <p className="label mb-8 text-dim">
+          <span className="text-blue/70">Ch.</span>
+          <span className="mx-1.5">07</span>
+          <span className="mx-4 inline-block h-px w-10 bg-line-strong align-middle" />
+          Contact
+        </p>
+
         <RevealText
           as="h2"
-          lines={["LET’S BUILD", "SOMETHING", "INTELLIGENT."]}
+          lines={["Let’s build", "something", "intelligent."]}
           accentFrom={3}
           amount={0.3}
           className="display text-[length:var(--text-display)] text-text"
         />
 
-        <Reveal delay={0.15}>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 sm:mt-14">
+        <Reveal delay={0.12}>
+          <p className="mt-8 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">
+            {site.availability}
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.18}>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 sm:mt-12">
             {CLOSERS.map((c) => (
               <li key={c} className="label text-muted">
                 {c}
@@ -65,7 +77,7 @@ export default function Contact() {
           </ul>
         </Reveal>
 
-        <Reveal delay={0.22}>
+        <Reveal delay={0.24}>
           <div className="mt-12 flex flex-wrap gap-3 sm:mt-16">
             <ActionLink
               href={`mailto:${site.email}`}
@@ -74,7 +86,7 @@ export default function Contact() {
             >
               <span className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                Email Me
+                Email
               </span>
             </ActionLink>
 
@@ -91,16 +103,25 @@ export default function Contact() {
                 GitHub
               </span>
             </ActionLink>
+
+            <ActionLink href={site.medium} external icon={<ArrowUpRight className="h-3.5 w-3.5" />}>
+              <span className="flex items-center gap-2">
+                <MediumMark className="h-4 w-4" />
+                Writing
+              </span>
+            </ActionLink>
           </div>
         </Reveal>
 
         <Reveal delay={0.3}>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-12 inline-block font-mono text-sm text-dim transition-colors duration-300 hover:text-cyan sm:mt-16"
-          >
-            {site.email}
-          </a>
+          <Frame label="Email" caption="Paris" className="mt-12 inline-block border border-line px-6 py-4 sm:mt-16">
+            <a
+              href={`mailto:${site.email}`}
+              className="font-mono text-sm text-dim transition-colors duration-300 hover:text-blue"
+            >
+              {site.email}
+            </a>
+          </Frame>
         </Reveal>
       </div>
     </section>
