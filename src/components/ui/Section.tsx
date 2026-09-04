@@ -6,13 +6,16 @@ import { useReducedMotion } from "@/lib/hooks";
 
 export const CONTAINER = "mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16";
 
-/** `01 / ABOUT` — the index, a rule that draws itself in, then the name. */
+/** `Ch. 01 ——— Profil` — a research-journal chapter mark. */
 export function SectionLabel({ index, title }: { index: string; title: string }) {
   const reduced = useReducedMotion();
 
   return (
     <div className="flex items-center gap-4">
-      <span className="label text-dim">{index}</span>
+      <span className="label whitespace-nowrap text-dim">
+        <span className="text-blue/70">Ch.</span>
+        <span className="mx-1.5 text-text">{index}</span>
+      </span>
       <motion.span
         aria-hidden
         className="h-px w-10 origin-left bg-line-strong sm:w-16"

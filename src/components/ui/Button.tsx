@@ -15,8 +15,7 @@ const variants: Record<Variant, string> = {
 };
 
 /**
- * The site's one call-to-action. Magnetic on fine pointers, a plain link
- * everywhere else. External links get the rel pair; internal ones don't.
+ * The site's one call-to-action. Native cursor; magnetic is opt-in.
  */
 export function ActionLink({
   href,
@@ -24,7 +23,7 @@ export function ActionLink({
   variant = "outline",
   icon,
   external,
-  magnetic = true,
+  magnetic = false,
   onClick,
   className,
 }: {

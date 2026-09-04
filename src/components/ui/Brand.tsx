@@ -20,3 +20,11 @@ export function LinkedinMark({ className = "h-4 w-4" }: Props) {
     </svg>
   );
 }
+
+export function MediumMark({ className = "h-4 w-4" }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M13.54 12a6.9 6.9 0 1 1-13.8 0 6.9 6.9 0 0 1 13.8 0ZM22.4 12c0 3.2-1.42 5.8-3.17 5.8S16.06 15.2 16.06 12s1.42-5.8 3.17-5.8S22.4 8.8 22.4 12Zm1.6 0c0 2.86-.47 5.18-1.05 5.18-.58 0-1.05-2.32-1.05-5.18s.47-5.18 1.05-5.18c.58 0 1.05 2.32 1.05 5.18Z" />
+    </svg>
+  );
+}
