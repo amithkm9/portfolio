@@ -5,7 +5,7 @@ export const THEME_STORAGE_KEY = "amithkm-theme";
 export const DEFAULT_THEME: Theme = "light";
 
 /** Browser chrome tint per theme — kept in step with `--surface-0`. */
-const THEME_COLOR: Record<Theme, string> = { light: "#fbfaf8", dark: "#050506" };
+const THEME_COLOR: Record<Theme, string> = { light: "#f4efe4", dark: "#12100e" };
 
 /**
  * Runs before first paint, inlined into <head>. Sets the attribute the CSS
